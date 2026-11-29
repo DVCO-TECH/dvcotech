@@ -28,7 +28,8 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:8px}
 .w{width:min(1180px,100% - 2.5rem);margin-inline:auto}
 h1,h2,h3{font-family:var(--fh);font-weight:800;letter-spacing:-.03em;line-height:1.05}
-section{padding:clamp(4rem,9vw,7.5rem) 0}
+section{padding:clamp(4rem,9vw,7rem) 0;min-height:min(100svh,860px);display:flex;align-items:center}
+section>.w{width:min(1180px,100% - 2.5rem)}
 .mono{font-family:var(--fm)}
 .hd{max-width:44rem;margin-bottom:clamp(2.2rem,5vw,3.6rem)}
 .hd h2{font-size:clamp(2rem,5.5vw,3.5rem)}
@@ -49,7 +50,7 @@ header.s{background:rgba(9,13,22,.8);backdrop-filter:blur(14px);-webkit-backdrop
 .logo{display:flex;align-items:center;gap:.6rem;font:800 1.1rem var(--fh);letter-spacing:-.02em}
 .logo img{width:34px;height:34px;object-fit:contain}.logo b{color:var(--glow);font-weight:800}
 .links{display:none;align-items:center;gap:2rem;font-size:.95rem;font-weight:500}
-.links a:not(.btn){color:var(--mut);transition:color .2s}.links a:not(.btn):hover{color:var(--ink)}
+.links a:not(.btn){color:var(--mut);transition:color .2s,background-size .3s var(--ease);background:linear-gradient(var(--glow),var(--glow)) 0 100%/0 1px no-repeat;padding-bottom:2px}.links a:not(.btn):hover{background-size:100% 1px}.links a:not(.btn):hover{color:var(--ink)}
 .links .btn{min-height:42px;padding:.4rem 1.2rem;font-size:.92rem}
 .bg{width:48px;height:48px;border:0;background:none;display:grid;place-content:center;gap:6px;cursor:pointer}
 .bg i{width:22px;height:2px;background:var(--ink);display:block;transition:transform .3s var(--ease),opacity .2s}
@@ -60,13 +61,13 @@ header.s{background:rgba(9,13,22,.8);backdrop-filter:blur(14px);-webkit-backdrop
 .dr a:last-child{color:var(--glow);border:0}
 
 /* hero */
-.hero{position:relative;padding-top:calc(68px + clamp(3rem,8vw,6rem));padding-bottom:clamp(3rem,7vw,6rem)}
+.hero{position:relative;min-height:100svh;padding-top:calc(68px + 2rem);padding-bottom:3rem}
 .hero::before{content:"";position:absolute;left:50%;top:-10%;width:min(1100px,140vw);height:640px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(56,189,248,.22),rgba(37,99,235,.1) 40%,transparent 70%);pointer-events:none}
 .hero .w{position:relative;display:grid;gap:3.5rem;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:.55rem;font:500 .8rem var(--fm);color:var(--mut);border:1px solid var(--hair);background:rgba(255,255,255,.03);border-radius:999px;padding:.35rem .9rem;margin-bottom:1.5rem}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2.2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
-.hero h1{font-size:clamp(2.6rem,8.5vw,5.2rem);letter-spacing:-.04em}
+.hero h1{font-size:clamp(2.4rem,6.6vw,4.4rem);letter-spacing:-.04em}
 .hero h1 span{background:linear-gradient(100deg,var(--glow),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin:1.5rem 0 2rem;color:var(--mut);font-size:clamp(1.05rem,2.2vw,1.25rem);max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem}
@@ -97,7 +98,7 @@ header.s{background:rgba(9,13,22,.8);backdrop-filter:blur(14px);-webkit-backdrop
 /* cards com hairline + brilho que segue o mouse */
 .card{position:relative;background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:clamp(1.5rem,3vw,2.2rem);overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(56,189,248,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{border-color:rgba(56,189,248,.35)}.card:hover::before{opacity:1}
+.card:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px)}.card:hover::before{opacity:1}
 .card>*{position:relative}
 
 /* bento */
@@ -106,6 +107,7 @@ header.s{background:rgba(9,13,22,.8);backdrop-filter:blur(14px);-webkit-backdrop
 .card h3{font-size:clamp(1.4rem,3vw,2rem)}.card p{color:var(--mut);max-width:30em}
 .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto}
 .tags li{list-style:none;font:500 .76rem var(--fm);color:var(--glow);border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.07);border-radius:7px;padding:.2rem .6rem}
+.hub{width:100%;max-width:240px;margin-top:.4rem}.hub .ln{stroke:rgba(255,255,255,.14);stroke-width:1.2;fill:none}.hub .pl{stroke:var(--glow);stroke-width:1.6;fill:none;stroke-dasharray:6 54;animation:pulseln 3.2s linear infinite}.hub .pl:nth-of-type(2){animation-delay:-1s}.hub .pl:nth-of-type(3){animation-delay:-2s}.hub circle{fill:var(--card2);stroke:rgba(255,255,255,.25)}.hub .core{fill:var(--blue);stroke:var(--glow)}@keyframes pulseln{to{stroke-dashoffset:-60}}
 .mini{margin-top:.6rem;border:1px solid var(--hair);border-radius:12px;background:var(--card2);padding:12px;display:grid;gap:8px}
 .mini .ln{display:flex;align-items:center;justify-content:space-between;gap:10px;font:400 .76rem var(--fm);color:var(--mut)}
 .mini .ln i{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
@@ -128,6 +130,7 @@ header.s{background:rgba(9,13,22,.8);backdrop-filter:blur(14px);-webkit-backdrop
 /* stack */
 .stack{display:flex;flex-wrap:wrap;gap:.6rem}
 .stack span{font:500 .92rem var(--fm);border:1px solid var(--hair);background:var(--card);border-radius:10px;padding:.55rem 1rem;transition:border-color .25s,color .25s,transform .25s var(--ease)}
+.stack.in span{animation:lit 1s var(--ease) both;animation-delay:calc(var(--i)*.12s)}@keyframes lit{from{border-color:rgba(56,189,248,.8);color:var(--glow);background:rgba(56,189,248,.12)}}
 .stack span:hover{border-color:rgba(56,189,248,.45);color:var(--glow);transform:translateY(-2px)}
 
 /* contato */
@@ -187,7 +190,7 @@ footer{border-top:1px solid var(--hair);padding:2rem 0 calc(2rem + env(safe-area
   <div class="w">
     <div>
       <div class="badge"><i></i>Disponível para novos projetos</div>
-      <h1>Sites e sistemas web <span>sob medida.</span></h1>
+      <h1>Sites e sistemas web <span>sob medida</span> para clínicas, escolas e negócios locais.</h1>
       <p class="lead">Criamos sites, plataformas de gestão e aplicativos web (PWAs) com código limpo e arquitetura sólida, para a sua operação rodar melhor e crescer sem retrabalho.</p>
       <div class="cta"><a href="#contato" class="btn btn-p">Pedir orçamento</a><a href="#projetos" class="btn btn-g">Ver projetos</a></div>
     </div>
@@ -197,7 +200,7 @@ footer{border-top:1px solid var(--hair);padding:2rem 0 calc(2rem + env(safe-area
         <div class="dbody">
           <div class="side"><i></i><i></i><i></i><i></i></div>
           <div class="main">
-            <div class="kp"><div>Agendas<b>128</b></div><div class="g">Ocupação<b>94%</b></div><div>Novos<b>+12</b></div></div>
+            <div class="kp" data-assumed><div>Agendas<b>128</b></div><div class="g">Ocupação<b>94%</b></div><div>Novos<b>+12</b></div></div>
             <div class="chart">
               <b style="--h:35%;--n:0"></b><b style="--h:52%;--n:1"></b><b style="--h:44%;--n:2"></b><b style="--h:70%;--n:3"></b><b style="--h:88%;--n:4"></b><b style="--h:62%;--n:5"></b><b style="--h:78%;--n:6"></b>
             </div>
@@ -226,6 +229,7 @@ footer{border-top:1px solid var(--hair);padding:2rem 0 calc(2rem + env(safe-area
       <article class="card b2 rv">
         <h3>PWAs</h3>
         <p>Apps em React que rodam no navegador e se instalam no celular: leves e rápidos.</p>
+        <svg class="hub" viewBox="0 0 200 90" aria-hidden="true"><g class="ln"><path d="M100 45 L24 18"/><path d="M100 45 L24 72"/><path d="M100 45 L176 45"/></g><path class="pl" d="M24 18 L100 45"/><path class="pl" d="M24 72 L100 45"/><path class="pl" d="M100 45 L176 45"/><circle cx="24" cy="18" r="7"/><circle cx="24" cy="72" r="7"/><circle cx="176" cy="45" r="7"/><circle class="core" cx="100" cy="45" r="11"/></svg>
         <ul class="tags"><li>React</li><li>Mobile-first</li></ul>
       </article>
       <article class="card b3 rv">
@@ -237,19 +241,19 @@ footer{border-top:1px solid var(--hair);padding:2rem 0 calc(2rem + env(safe-area
   </div>
 </section>
 
-<section id="projetos" style="padding-top:0">
+<section id="projetos">
   <div class="w">
     <div class="hd rv"><h2>Problemas reais, resolvidos</h2><p>Uma amostra do que já saiu do papel.</p></div>
     <div class="port">
-      <article class="card pj rv"><span class="st">no ar</span><h3>Sistema Espaço Prado</h3>
+      <article class="card pj rv" data-assumed><span class="st">no ar</span><h3>Sistema Espaço Prado</h3>
         <div class="pb"><b>problema</b>Gestão de clínica de psicopedagogia feita à mão.</div>
         <div class="pb"><b>solução</b>Painel de gestão com agenda e cadastros centralizados.</div>
         <ul class="tags"><li>HTML</li><li>Supabase</li></ul></article>
-      <article class="card pj rv"><span class="st">no ar</span><h3>Plataforma Barbearia</h3>
+      <article class="card pj rv" data-assumed><span class="st">no ar</span><h3>Plataforma Barbearia</h3>
         <div class="pb"><b>problema</b>Agendamentos perdidos em conversas de WhatsApp.</div>
         <div class="pb"><b>solução</b>Agendamento online, instalável como app no celular.</div>
         <ul class="tags"><li>PWA</li><li>React</li></ul></article>
-      <article class="card pj rv"><span class="st">no ar</span><h3>Portal Educacional</h3>
+      <article class="card pj rv" data-assumed><span class="st">no ar</span><h3>Portal Educacional</h3>
         <div class="pb"><b>problema</b>Alunos sem um ponto único para materiais e avisos.</div>
         <div class="pb"><b>solução</b>Portal com acesso por login e conteúdo organizado.</div>
         <ul class="tags"><li>Web</li><li>SQL</li></ul></article>
@@ -257,7 +261,7 @@ footer{border-top:1px solid var(--hair);padding:2rem 0 calc(2rem + env(safe-area
   </div>
 </section>
 
-<section id="processo" style="padding-top:0">
+<section id="processo">
   <div class="w">
     <div class="hd rv"><h2>Do protótipo ao ar, em quatro etapas</h2></div>
     <ol class="steps">
@@ -269,7 +273,7 @@ footer{border-top:1px solid var(--hair);padding:2rem 0 calc(2rem + env(safe-area
   </div>
 </section>
 
-<section id="stack" style="padding-top:0">
+<section id="stack">
   <div class="w">
     <div class="hd rv"><h2>Tecnologias que usamos</h2><p>Escolhemos o que resolve o seu caso, sem modismo.</p></div>
     <div class="stack rv"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Python</span><span>PWA</span><span>SQL</span></div>
@@ -317,11 +321,12 @@ addEventListener('keydown',e=>e.key==='Escape'&&m(false));
 $('y').textContent=new Date().getFullYear();
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.stack span').forEach((x,i)=>x.style.setProperty('--i',i));
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const body=`Nome: ${$('n').value}\nE-mail: ${$('e').value}\nProjeto: ${$('t').value}\n\n${$('m').value}`;
-  location.href=`mailto:contato@dvcotech.com?subject=${encodeURIComponent('Proposta de projeto — '+$('t').value)}&body=${encodeURIComponent(body)}`;
+  location.href=`mailto:contato@dvcotech.com?subject=${encodeURIComponent('Proposta de projeto - '+$('t').value)}&body=${encodeURIComponent(body)}`;
 });
 </script>
 </body>
