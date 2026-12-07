@@ -97,11 +97,12 @@ header.s{background:rgba(9,13,22,.8);backdrop-filter:blur(14px);-webkit-backdrop
 .scr .row::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}.scr .row:nth-child(3)::before{background:var(--sky)}
 .scr .ins{margin-top:auto;background:var(--blue);border-radius:10px;padding:8px;font:500 clamp(.5rem,1.6vw,.72rem) var(--fb);text-align:center;line-height:1.2;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 
-/* cards com hairline + brilho que segue o mouse */
-.card{position:relative;background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:clamp(1.5rem,3vw,2.2rem);overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+/* cards com hairline + brilho + tilt 3D sutil */
+.card{position:relative;background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:clamp(1.5rem,3vw,2.2rem);overflow:hidden;transform-style:preserve-3d;will-change:transform;transition:border-color .3s,transform .35s var(--ease)}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(56,189,248,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px)}.card:hover::before{opacity:1}
-.card>*{position:relative}
+.card:hover{border-color:rgba(56,189,248,.35);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)}
+.card:hover::before{opacity:1}
+.card>*{position:relative;transform:translateZ(10px)}
 
 /* bento */
 .bento{display:grid;gap:1rem}
@@ -173,7 +174,7 @@ section.rv.in{transform:none}
   .steps{grid-template-columns:repeat(4,1fr)}
   .ct .w{grid-template-columns:1fr 1.1fr;gap:5rem}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.chart b{height:var(--h)}.rv{opacity:1;transform:none}.hd,.hero::before,.dash,.phone{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.chart b{height:var(--h)}.rv{opacity:1;transform:none}.hd,.hero::before,.dash,.phone{transform:none!important}.card,.card:hover,.card>*{--rx:0deg;--ry:0deg;transform:none!important}}
 </style>
 </head>
 <body>
@@ -326,11 +327,37 @@ document.querySelectorAll('#dr a').forEach(a=>a.onclick=()=>m(false));
 addEventListener('keydown',e=>e.key==='Escape'&&m(false));
 $('y').textContent=new Date().getFullYear();
 
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{
-  const r=c.getBoundingClientRect();
-  c.style.setProperty('--mx',(e.clientX-r.left)+'px');
-  c.style.setProperty('--my',(e.clientY-r.top)+'px');
-}));
+const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)');
+const maxTilt=4.5;
+
+document.querySelectorAll('.card').forEach(c=>{
+  let tiltFrame=null,nextRx=0,nextRy=0;
+  const applyTilt=()=>{
+    tiltFrame=null;
+    c.style.setProperty('--rx',nextRx.toFixed(2)+'deg');
+    c.style.setProperty('--ry',nextRy.toFixed(2)+'deg');
+  };
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=e.clientX-r.left;
+    const y=e.clientY-r.top;
+    c.style.setProperty('--mx',x+'px');
+    c.style.setProperty('--my',y+'px');
+    if(prefersReduced.matches||e.pointerType==='touch'||!r.width||!r.height)return;
+    const nx=(x/r.width)-0.5;
+    const ny=(y/r.height)-0.5;
+    nextRy=nx*(maxTilt*2);
+    nextRx=-ny*(maxTilt*2);
+    if(!tiltFrame)tiltFrame=requestAnimationFrame(applyTilt);
+  });
+  c.addEventListener('pointerleave',()=>{
+    nextRx=0;
+    nextRy=0;
+    if(tiltFrame){cancelAnimationFrame(tiltFrame);tiltFrame=null}
+    c.style.setProperty('--rx','0deg');
+    c.style.setProperty('--ry','0deg');
+  });
+});
 
 const io=new IntersectionObserver(es=>es.forEach(x=>{
   if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}
@@ -339,7 +366,6 @@ document.querySelectorAll('.stack span').forEach((x,i)=>x.style.setProperty('--i
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* Parallax suave no hero e nos cabeçalhos de seção */
-const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)');
 const heroEl=document.querySelector('.hero');
 const hds=[...document.querySelectorAll('.hd')];
 let ticking=false;
